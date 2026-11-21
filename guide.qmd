@@ -10,9 +10,3 @@ format:
       body-width: 1200px
       margin-width: 350px
 ---
-
-![](/guide/_resources/guide-affiche.jpg)
-
-# Présentation
-
-{{< lipsum 1 >}}
