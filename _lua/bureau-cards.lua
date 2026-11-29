@@ -18,15 +18,20 @@ local function in_project(path)
   return project_dir .. "/" .. path
 end
 
+local NULLS = { [""] = true, ["~"] = true, ["null"] = true, ["Null"] = true, ["NULL"] = true }
+
 local function protect_paths(text)
   local skipped = 0
   local out = text:gsub("(\n[ \t]*%-?[ \t]*photo:[ \t]*)([^\n]*)", function(key, value)
-    local trimmed = value:match("^(.-)[ \t]*$")
-    if trimmed == "" or trimmed:find('[`"\\]') then
+    local scalar = value:gsub("^#.*$", ""):gsub("[ \t]+#.*$", ""):gsub("[ \t]+$", "")
+    if NULLS[scalar] then
+      return key .. value
+    end
+    if scalar:find("^'") or scalar:find('[`"\\]') then
       skipped = skipped + 1
       return key .. value
     end
-    return key .. '"`' .. trimmed .. '`"'
+    return key .. '"`' .. scalar .. '`"'
   end)
   return out, skipped
 end
@@ -42,7 +47,7 @@ local function read_members(path)
   fh:close()
   local protected, skipped = protect_paths(text)
   if skipped > 0 then
-    warn(skipped .. " photo path(s) left unprotected (empty or quoted value), the Markdown reader may alter them")
+    warn(skipped .. " photo path(s) left unprotected (quoted value, backtick or backslash), check the image")
   end
   local ok, doc = pcall(pandoc.read, "---\n" .. protected .. "\n---\n", "markdown")
   if not ok then
