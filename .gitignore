@@ -2,7 +2,6 @@
 /.quarto/
 **/*.quarto_ipynb
 /_site/
-/_archive/
 node_modules/
 /.claude/
 /TODO.md
