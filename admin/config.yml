@@ -3,6 +3,7 @@ backend:
   repo: alisp59/site-alisp
   branch: main
   base_url: https://sveltia-cms-auth.asso-isp-lille.workers.dev
+  auth_scope: public_repo
   commit_messages:
     create: "content: add {{collection}} {{slug}} ({{author-login}})"
     update: "content: up {{collection}} {{slug}} ({{author-login}})"
@@ -18,6 +19,12 @@ public_folder: /_resources/sveltia
 media_libraries:
   all:
     slugify_filename: true
+    transformations:
+      raster_image:
+        format: webp
+        quality: 85
+        width: 2048
+        height: 2048
 
 collections:
 
