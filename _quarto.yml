@@ -13,7 +13,8 @@ shortcodes:
 lang: fr
 
 format:
-  hebstr-template-html: default
+  hebstr-template-html:
+    html-math-method: mathml
 
 website:
   title: "ALiSP - Association Lilloise des Internes de Santé Publique"
