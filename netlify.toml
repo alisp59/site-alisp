@@ -1,6 +1,16 @@
 [[plugins]]
 package = "@quarto/netlify-plugin-quarto"
 
+[plugins.inputs]
+version = "v1.11.9"
+
 [build]
 publish = "_site"
 ignore = "bash _netlify/ignore-build.sh"
+
+[[headers]]
+for = "/admin*"
+
+[headers.values]
+Content-Security-Policy = "frame-ancestors 'self'"
+X-Frame-Options = "SAMEORIGIN"
