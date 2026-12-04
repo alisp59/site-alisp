@@ -32,6 +32,7 @@ website:
   navbar:
     pinned: false
     logo: _resources/img/logo-alisp-navbar.svg
+    logo-alt: "ALiSP : accueil"
     title: false
     right:
       - text: "bureau"
