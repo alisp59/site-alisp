@@ -610,11 +610,8 @@ nav.quarto-title-breadcrumbs {
   border: 5px solid var(--primary-back);
   border-top-color: var(--primary);
   border-radius: 50%;
+  animation: spin 0.8s linear infinite;
   z-index: 0;
-
-  @include motion {
-    animation: spin 0.8s linear infinite;
-  }
 }
 
 @keyframes spin {
