@@ -88,7 +88,7 @@ body.nav-fixed > .nav-footer {
   .listing-category {
     padding: 0.3rem 0.4rem;
     margin-right: 0.3rem;
-    color: color-mix(in srgb, var(--body), white 50%);
+    color: color-mix(in srgb, var(--body), white 30%);
     background-color: var(--body-surface);
     border: 1px solid color-mix(in srgb, var(--primary), white 80%);
     transition:
@@ -116,13 +116,18 @@ body.nav-fixed > .nav-footer {
       transform 0.2s ease;
 
     &:hover,
-    &:has(.listing-title a:focus-visible) {
+    &:has(a:focus-visible) {
       border-color: var(--primary);
       box-shadow: 0 8px 24px color-mix(in srgb, var(--primary) 13%, transparent);
 
       @include motion {
         transform: translateY(-4px);
       }
+    }
+
+    &:has(a:focus-visible) {
+      outline: 3px solid var(--primary);
+      outline-offset: 2px;
     }
 
     .listing-title a::after {
@@ -354,7 +359,7 @@ nav.quarto-title-breadcrumbs {
 
   .quarto-category {
     padding: 0.3rem 0.4rem;
-    color: color-mix(in srgb, var(--body), white 50%);
+    color: color-mix(in srgb, var(--body), white 30%);
     background-color: var(--body-surface);
     border: 1px solid color-mix(in srgb, var(--primary), white 80%);
     opacity: 1;
@@ -393,7 +398,7 @@ nav.quarto-title-breadcrumbs {
   transition: transform 0.3s ease;
 
   &:hover,
-  &:focus-visible {
+  &:has(:focus-visible) {
     @include motion {
       transform: scale(1.1);
     }
@@ -433,11 +438,12 @@ nav.quarto-title-breadcrumbs {
         max-height: 50px;
         padding: 0.3rem 0.2rem;
         transition: transform 0.3s ease;
+      }
 
-        &:hover {
-          @include motion {
-            transform: scale(1.2);
-          }
+      .navbar-logo:hover,
+      &:focus-visible .navbar-logo {
+        @include motion {
+          transform: scale(1.2);
         }
       }
     }
@@ -467,13 +473,6 @@ nav.quarto-title-breadcrumbs {
 
       .nav-link[href$="blog.xml"] {
         transition: transform 0.3s ease;
-
-        &:hover,
-        &:focus-visible {
-          @include motion {
-            transform: scale(1.15);
-          }
-        }
       }
 
       .dropdown-menu {
@@ -740,6 +739,11 @@ nav.quarto-title-breadcrumbs {
       }
     }
 
+    &:is(.quarto-grid-link:focus-visible > *) {
+      outline: 3px solid var(--primary);
+      outline-offset: 2px;
+    }
+
     .card-img-top {
       margin-top: 0;
     }
@@ -991,6 +995,10 @@ body.bureau {
   font-weight: bold;
   padding: 0.5em 1em;
 
+  a {
+    color: inherit;
+  }
+
   .quarto-announcement-icon {
     font-size: 1.3em;
     padding-top: 0.1rem;
@@ -1009,13 +1017,6 @@ body.bureau {
       &:focus-visible,
       &.active {
         font-weight: bold;
-        transform: none;
-      }
-    }
-
-    .navbar-nav .nav-link[href$="blog.xml"] {
-      &:hover,
-      &:focus-visible {
         transform: none;
       }
     }
