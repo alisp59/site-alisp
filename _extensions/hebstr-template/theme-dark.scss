@@ -11,11 +11,9 @@ $grid-margin-width: 400px !default;
 $body-bg: #161616 !default;
 $body-color: #e8e8e8 !default;
 $neutral: #e8e8e8 !default;
-
 $primary-back: color-mix(in srgb, #{$primary}, black 82%) !default;
 $body-back: color-mix(in srgb, #{$primary}, black 84%) !default;
 $body-surface: color-mix(in srgb, #{$primary}, black 82%) !default;
-
 $callout-note: #66c2ff !default;
 $callout-tip: #5fc06a !default;
 $callout-caution: #ffc870 !default;
@@ -29,6 +27,7 @@ $callout-bg-mix: 88% !default;
 
 #quarto-header .navbar {
   background-color: color-mix(in srgb, #{$primary}, black 30%) !important;
+
   .navbar-nav .nav-link,
   .quarto-color-scheme-toggle,
   .quarto-navbar-tools a {
