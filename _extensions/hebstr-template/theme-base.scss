@@ -1,7 +1,5 @@
 /*-- scss:rules --*/
 
-// Global down-scale: the site was authored against an 80%-zoomed browser, so
-// emulate that at 100% browser zoom. zoom uniformly scales px/rem/vw/images.
 $site-zoom: 0.8;
 
 @mixin motion {
@@ -43,10 +41,6 @@ html {
   scrollbar-width: thin;
 }
 
-// zoom desynchronises vh from the real viewport, so Quarto's two viewport-based
-// layout rules break: the sticky footer (.quarto-container min-height) floats up
-// and the full-height sidebar (.sidebar max-height) stops short. A full viewport
-// under the zoom is 100vh / $site-zoom; applying it to both restores the layout.
 body.nav-fixed {
   display: flex;
   flex-direction: column;
@@ -61,8 +55,6 @@ body.nav-fixed > .nav-footer {
   flex-shrink: 0;
 }
 
-// !important: Quarto loads its bootstrap bundle three times (light/dark/light),
-// so source order cannot reliably override its `.sidebar { max-height: 100vh }`.
 .sidebar {
   max-height: calc(100vh / #{$site-zoom}) !important;
 }
@@ -242,7 +234,6 @@ body:has(#listing-blog-posts) #title-block-header {
     }
 
     :is(ul > li, ul > li > ul > li) > a.active {
-      // font-weight: bold;
       border-left: 2px solid var(--primary);
     }
   }
@@ -930,8 +921,6 @@ body.bureau {
     border-bottom: none;
     text-align: center;
     font-size: clamp(1.4rem, 5vw, 1.8rem);
-
-    // background-color: var(--primary-back);
   }
 }
 
