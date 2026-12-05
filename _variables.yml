@@ -3,19 +3,19 @@ year: 2009–2026
 
 social:
   mail:
-    text: "{{< iconify fa6-solid envelope title='contact@alisp.fr' >}}"
+    text: "{{< iconify fa6-solid envelope title='contact@alisp.fr' label='contact@alisp.fr' >}}"
     href: mailto:contact@alisp.fr
   insta:
-    text: "{{< iconify fa6-brands instagram title='Instagram' >}}"
+    text: "{{< iconify fa6-brands instagram title='Instagram' label='Instagram' >}}"
     href: https://www.instagram.com/alisp_59/?hl=en
   twitter:
-    text: "{{< iconify fa6-brands x-twitter title='X' >}}"
+    text: "{{< iconify fa6-brands x-twitter title='X' label='X' >}}"
     href: https://x.com/alisp59000?lang=fr
   facebook:
-    text: "{{< iconify fa6-brands facebook title='Facebook' >}}"
+    text: "{{< iconify fa6-brands facebook title='Facebook' label='Facebook' >}}"
     href: https://www.facebook.com/SPubLille
   linkedin:
-    text: "{{< iconify fa6-brands linkedin title='LinkedIn' >}}"
+    text: "{{< iconify fa6-brands linkedin title='LinkedIn' label='LinkedIn' >}}"
     href: https://www.linkedin.com/company/alisp59/
 
 docs:

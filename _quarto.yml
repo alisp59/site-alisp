@@ -43,9 +43,8 @@ website:
         href: guide.qmd
       - text: "aide&nbsp;méthodologique"
         href: formulaire.qmd
-      - text: "{{< iconify fa6-solid rss title='Flux RSS' >}}"
+      - text: "{{< iconify fa6-solid rss title='Flux RSS' label='Flux RSS' >}}"
         href: blog.xml
-        aria-label: Flux RSS
   sidebar:
     - id: guide
       contents: guide
@@ -56,8 +55,8 @@ website:
       </span>
       <br>
       <span>
-        {{< iconify fa6-brands creative-commons >}}
-        {{< iconify fa6-brands creative-commons-by >}}
+        {{< iconify fa6-brands creative-commons aria-hidden='true' >}}
+        {{< iconify fa6-brands creative-commons-by aria-hidden='true' >}}
         [CC BY 4.0]({{< var links.license >}})
       </span>
     center: |
@@ -70,7 +69,7 @@ website:
       </span>
     right: |
       <span>
-        Site conçu avec [{{< iconify simple-icons quarto title='Quarto' >}}](https://quarto.org/)
+        Site conçu avec [{{< iconify simple-icons quarto title='Quarto' label='Quarto' >}}](https://quarto.org/)
       </span>
       <br>
       <span>[{{< var repo.text >}}]({{< var repo.href >}})</span>
