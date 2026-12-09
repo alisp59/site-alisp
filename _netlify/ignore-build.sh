@@ -4,6 +4,9 @@ set -uo pipefail
 
 ignored_paths=(
   ":!README.md"
+  ":!.agents/**"
+  ":!AGENTS.md"
+  ":!CLAUDE.md"
 )
 
 if [[ -z "${CACHED_COMMIT_REF:-}" ]]; then

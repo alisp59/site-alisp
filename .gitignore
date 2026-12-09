@@ -4,5 +4,9 @@
 /_site/
 node_modules/
 /.claude/
+/.agents/handoff/
+/.agents/screenshots/
+/.agents/plan/PLAN-INCIDENT-OVH.md
+/.agents/plan/PLAN-SECURITY.md
 /TODO.md
 *trombinoscope*.pdf
