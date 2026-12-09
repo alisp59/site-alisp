@@ -15,11 +15,11 @@ It applies the project-level layout of `~/dotfiles/.agents/design/DESIGN-AGENT-L
 7. **A root `prek.toml` keeps the gate the nested repository had**: `gitleaks`, `check-merge-conflict`, and `end-of-file-fixer` scoped to `^\.agents/` as in `~/dotfiles`, at the revisions `.claude/prek.toml` pins. `.claude/prek.toml` is deleted, prek not discovering a sub-project file (`DESIGN-CLAUDE-REPO.md`, same section).
 8. **Every security finding goes to `plan/PLAN-SECURITY.md`, never to `plan/PLAN-DEFERRED.md`**: the rule is written in `AGENTS.md`.
 
-What stays under `.claude/`: `settings.local.json` alone, still ignored by the parent's `/.claude/`.
+`.claude/` itself was removed on 2026-12-10, `settings.local.json` included (the user's call); the root `.gitignore` keeps `/.claude/` so that a `settings.local.json` Claude Code writes again stays out of the public repository.
 
 ## Why the parent form, against a nested repository at `.agents/`
 
-It is the user's own precedent for un-nesting, and it costs no tool change beyond the one premise 5 already owes (`inject-project-context.sh`): section 5 of the `commit` skill tells it apart by `git -C <project>/.claude rev-parse --show-toplevel`, which resolves to the project root once `.claude/.git` is gone.
+It is the user's own precedent for un-nesting, and it costs no tool change beyond the one premise 5 already owes (`inject-project-context.sh`): section 5 of the `commit` skill tells it apart by `git -C <project>/.claude rev-parse --show-toplevel`, which resolved to the project root once `.claude/.git` was gone. Since `.claude/` itself left on 2026-12-10, section 5 is skipped here by its structural test (no `.claude/`, a note folder under `.agents/`), the same that covers `~/dotfiles`.
 It also has a reader specific to this project: the association's board changes, and a clone gave a successor neither the instructions nor the notes, all of them ignored by the parent until now.
 What it gives up: the history in place, which survives only in the bundle, and the privacy of a note by default.
 
