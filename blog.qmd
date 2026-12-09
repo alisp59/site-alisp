@@ -4,7 +4,7 @@ comments: false
 
 page-layout: full
 format:
-  hebstr-template-html:
+  html:
     grid:
       sidebar-width: 0px
       body-width: 1200px

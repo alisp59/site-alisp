@@ -13,7 +13,20 @@ shortcodes:
 lang: fr
 
 format:
-  hebstr-template-html:
+  html:
+    toc: false
+    smooth-scroll: true
+    title-block-banner: false
+    colorlinks: true
+    callout-appearance: simple
+    html-table-processing: none
+    footnotes-hover: true
+    theme:
+      light: [_theme/theme-light.scss, _theme/theme-base.scss]
+      dark: [_theme/theme-dark.scss, _theme/theme-base.scss]
+    css: _theme/fonts.css
+    include-in-header:
+      - text: '<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css" integrity="sha384-rWj9FmWWt3OMqd9vBkWRhFavvVUYalYqGPoMdL1brs/qvvqz88gvLShYa4hKNyqb" crossorigin="anonymous">'
     html-math-method: mathml
 
 website:

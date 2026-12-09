@@ -4,7 +4,7 @@ toc: true
 toc-title: " "
 sidebar: guide
 format:
-  hebstr-template-html:
+  html:
     grid:
       sidebar-width: 350px
       body-width: 1200px

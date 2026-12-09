@@ -3,7 +3,7 @@ toc-location: right
 
 # page-layout: custom
 format:
-  hebstr-template-html:
+  html:
     grid:
       sidebar-width: 300px
       body-width: 950px
